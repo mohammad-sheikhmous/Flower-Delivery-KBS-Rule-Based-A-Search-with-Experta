@@ -33,7 +33,11 @@ class FlowerDeliveryEngine(KnowledgeEngine):
         self.load_plan_counter = 0
         self.unload_plan_counter = 0
 
-    #################### Start : Mechanical methods: IDs, signatures, aggregation ####################
+    ####################    Start : Mechanical methods: IDs, signatures, aggregation    ####################
+
+    # We had to write these procedural methods because they are secondary methods;
+    # it was not important to write them as rules.
+
     def next_node_id(self):
         self.node_counter += 1
         if self.node_counter > self.max_generated_nodes:
@@ -133,7 +137,7 @@ class FlowerDeliveryEngine(KnowledgeEngine):
 
     ### 4################# End : Mechanical methods: IDs, signatures, aggregation ####################
 
-    
+
     #############################  Initial facts / static knowledge  #################################
 
     @DefFacts()
@@ -176,7 +180,10 @@ class FlowerDeliveryEngine(KnowledgeEngine):
 
         # yield MaxLoad(value=0)
 
-    # "Ask a question, and return the answer"
+    ##### Note: we had to write these procedural methods(contain for, while and if loop),
+    ##### because we don't need to write them as rules.
+
+    # Ask a question, and return the answer
     def ask_user(self, id, question, type, valid):
         answer=""
         while not(self.is_of_type(answer, type, valid)):
